@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteConfig } from "@/lib/site-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,24 +14,46 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "AI & Go Engineer Portfolio",
-    template: "%s | AI & Go Engineer",
+    default: "Aishwarya | AI Engineer & Go Backend Engineer",
+    template: "%s | AI Engineer",
   },
   description:
-    "AI engineering, Go backend development, distributed systems and enterprise solution architecture.",
+    "AI engineering, Go backend development, enterprise integration architecture, distributed systems and developer productivity.",
   keywords: [
     "AI Engineer",
     "Go Backend Engineer",
-    "Enterprise Architect",
+    "Enterprise Solution Builder",
     "Distributed Systems",
-    "AI Products",
+    "IBM MQ",
+    "Solace",
+    "LLM Integration",
+    "Claude",
+    "Oracle",
   ],
+  authors: [{ name: "Aishwarya" }],
+  creator: "Aishwarya",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Engineering Intelligence. Building Impact.",
+    title: "Aishwarya | AI Engineering & Go Systems",
     description:
-      "Premium portfolio for AI engineering, Go backend systems and enterprise solution building.",
+      "AI engineering, Go backend systems, enterprise integration and production reliability.",
     type: "website",
+    url: "/",
+    siteName: "Aishwarya Engineering Portfolio",
+  },
+  twitter: {
+    card: "summary",
+    title: "Aishwarya | AI Engineer & Go Backend Engineer",
+    description:
+      "Building intelligent, reliable software for enterprise systems.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
