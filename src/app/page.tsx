@@ -16,6 +16,7 @@ import { Header } from "@/components/header";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { siteConfig } from "@/lib/site-config";
+import { projects as conceptProjects } from "@/lib/projects";
 
 const expertise = [
   {
@@ -45,44 +46,6 @@ const expertise = [
     title: "Enterprise Integration",
     copy: "Connecting complex systems through secure, scalable and well-governed interfaces.",
     tags: ["APIs", "Messaging", "Architecture"],
-  },
-];
-
-const projects = [
-  {
-    title: "AI Enterprise Integration Intelligence Platform",
-    description: "An intelligent control layer for understanding, mapping and accelerating enterprise integrations.",
-    tags: ["AI", "Go", "Enterprise"],
-    icon: "01",
-    status: "Concept" as const,
-  },
-  {
-    title: "AI Go Code Review Assistant",
-    description: "Context-aware code analysis that helps engineering teams improve quality and consistency.",
-    tags: ["Go", "LLM", "Developer Tools"],
-    icon: "02",
-    status: "Concept" as const,
-  },
-  {
-    title: "AI Knowledge Assistant",
-    description: "Retrieval-grounded knowledge discovery across technical documentation and organizational context.",
-    tags: ["RAG", "Vector Search", "AI"],
-    icon: "03",
-    status: "Concept" as const,
-  },
-  {
-    title: "AI Developer Productivity Platform",
-    description: "An integrated engineering workspace for accelerating analysis, implementation and delivery.",
-    tags: ["Agents", "Automation", "DevEx"],
-    icon: "04",
-    status: "Concept" as const,
-  },
-  {
-    title: "Go Enterprise Messaging Framework",
-    description: "A reusable foundation for reliable, observable and scalable enterprise message processing.",
-    tags: ["Golang", "Messaging", "Systems"],
-    icon: "05",
-    status: "Concept" as const,
   },
 ];
 
@@ -237,8 +200,12 @@ export default function Home() {
               action={<a href="#contact">Discuss a project <ArrowUpRight size={15} /></a>}
             />
             <div className="projects-grid">
-              {projects.map((project) => (
-                <ProjectCard project={project} key={project.title} />
+              {conceptProjects.map((project, index) => (
+                <ProjectCard
+                  project={project}
+                  index={`0${index + 1}`}
+                  key={project.title}
+                />
               ))}
             </div>
           </div>
