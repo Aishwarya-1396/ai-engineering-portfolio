@@ -5,23 +5,29 @@ type Project = {
   description: string;
   tags: string[];
   icon: string;
+  status: "Concept" | "In Development" | "Live";
 };
 
 const icons = [Brain, Code2, Database, Terminal, Network];
 
-export function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
+export function ProjectCard({ project }: { project: Project }) {
   const Icon = icons[Number(project.icon) - 1] ?? Brain;
 
   return (
-    <article className={featured ? "project-card project-featured" : "project-card"}>
+    <article className="project-card">
       <div className="project-visual">
         <div className="project-grid" />
         <span className="project-index">{project.icon}</span>
-        <div className="project-icon"><Icon size={featured ? 42 : 32} strokeWidth={1.2} /></div>
+        <div className="project-icon"><Icon size={34} strokeWidth={1.2} /></div>
       </div>
       <div className="project-content">
-        <div className="project-tags">
-          {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+        <div className="project-meta">
+          <span className={`project-status status-${project.status.toLowerCase().replace(" ", "-")}`}>
+            {project.status}
+          </span>
+          <div className="project-tags">
+            {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
         </div>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
