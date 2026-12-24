@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Brain, Code2, Database, Network } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { LogIntelligenceDemo } from "@/components/log-intelligence-demo";
 import { projects } from "@/lib/projects";
+import { Footer } from "@/components/footer";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -29,6 +30,26 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: project.title,
     description: project.description,
+    keywords: [
+      project.category,
+      ...project.technologies,
+      "AI engineering",
+      "Go backend engineering",
+    ],
+    alternates: {
+      canonical: `/projects/${slug}`,
+    },
+    openGraph: {
+      title: `${project.title} | Aishwarya`,
+      description: project.description,
+      type: "article",
+      url: `/projects/${slug}`,
+    },
+    twitter: {
+      card: "summary",
+      title: `${project.title} | Aishwarya`,
+      description: project.description,
+    },
   };
 }
 
@@ -47,11 +68,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     "go-enterprise-messaging-framework": Network,
   };
   const Icon = icons[project.slug as keyof typeof icons] ?? Brain;
+  const projectIndex = projects.findIndex((item) => item.slug === project.slug);
+  const previousProject = projects[(projectIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(projectIndex + 1) % projects.length];
 
   return (
     <div className="site-shell">
       <Header />
-      <main>
+      <main id="main-content">
         <section className="project-detail-hero">
           <div className="project-page-grid-bg" aria-hidden="true" />
           <div className="container-shell project-detail-layout">
@@ -143,7 +167,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </div>
               </section>
 
-              <section className="project-deep-section">
+              <section id="architecture" className="project-deep-section">
                 <span className="project-detail-label">07 / High-level architecture</span>
                 <h2>Illustrative concept architecture</h2>
                 {project.slug === "ai-enterprise-integration-intelligence-platform" ? (
@@ -162,7 +186,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </section>
 
               {project.slug === "ai-enterprise-integration-intelligence-platform" && (
-                <section className="project-deep-section">
+                <section id="ai-log-demo" className="project-deep-section">
                   <span className="project-detail-label">08 / Interactive log intelligence demo</span>
                   <h2>Investigate a sample enterprise integration incident</h2>
                   <LogIntelligenceDemo />
@@ -207,6 +231,32 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </section>
             </div>
           )}
+          {!project.detail && (
+            <div className="container-shell project-deep-dive">
+              <section className="project-deep-section">
+                <span className="project-detail-label">04 / Technology stack</span>
+                <h2>Purpose-led technology choices</h2>
+                <div className="project-generic-stack">
+                  {project.technologies.map((technology, index) => (
+                    <article key={technology}>
+                      <span>0{index + 1}</span>
+                      <h3>{technology}</h3>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
+          <nav className="container-shell project-pagination" aria-label="Project navigation">
+            <Link href={`/projects/${previousProject.slug}`} className="project-pagination-link">
+              <ArrowLeft size={16} />
+              <span><small>Previous project</small>{previousProject.title}</span>
+            </Link>
+            <Link href={`/projects/${nextProject.slug}`} className="project-pagination-link project-pagination-next">
+              <span><small>Next project</small>{nextProject.title}</span>
+              <ArrowRight size={16} />
+            </Link>
+          </nav>
           <div className="container-shell project-detail-cta">
             <p>Interested in the engineering approach?</p>
             <Link href="/#contact">
@@ -215,6 +265,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -4,18 +4,42 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { ProjectFilter } from "@/components/project-filter";
 import { projects } from "@/lib/projects";
+import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
     "Concept projects in AI engineering, Go systems, knowledge platforms and enterprise integration.",
+  keywords: [
+    "AI engineering projects",
+    "Go backend projects",
+    "enterprise integration",
+    "LLM platforms",
+    "developer tools",
+  ],
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "AI & Go Engineering Projects | Aishwarya",
+    description:
+      "Explore concept projects across AI engineering, Go systems, knowledge platforms and enterprise integration.",
+    type: "website",
+    url: "/projects",
+  },
+  twitter: {
+    card: "summary",
+    title: "AI & Go Engineering Projects | Aishwarya",
+    description:
+      "Explore concept projects across AI engineering, Go systems and enterprise integration.",
+  },
 };
 
 export default function ProjectsPage() {
   return (
     <div className="site-shell">
       <Header />
-      <main>
+      <main id="main-content">
         <section className="projects-hero">
           <div className="project-page-grid-bg" aria-hidden="true" />
           <div className="container-shell project-page-hero-layout">
@@ -47,6 +71,7 @@ export default function ProjectsPage() {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

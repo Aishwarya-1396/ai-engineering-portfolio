@@ -2,73 +2,68 @@ import {
   ArrowUpRight,
   Blocks,
   Brain,
-  ChevronRight,
+  ChevronDown,
   Code2,
   Cpu,
-  Database,
   Mail,
   Network,
   Search,
+  ShieldCheck,
   Terminal,
   Zap,
 } from "lucide-react";
 import { Header } from "@/components/header";
+import { EngineeringSkillsDashboard } from "@/components/engineering-skills-dashboard";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
+import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { projects as conceptProjects } from "@/lib/projects";
+import { Footer } from "@/components/footer";
+import { GoEngineeringIllustration } from "@/components/go-engineering-illustration";
 
 const expertise = [
   {
     icon: Brain,
     number: "01",
-    title: "AI Engineering",
-    copy: "Designing production-ready intelligence with retrieval, agents and model orchestration.",
+    title: "AI & LLM Engineering",
+    copy: "Grounded retrieval, model orchestration and AI-assisted workflows built around practical engineering outcomes.",
     tags: ["LLMs", "RAG", "Agents"],
   },
   {
     icon: Terminal,
     number: "02",
     title: "Go Backend Engineering",
-    copy: "Building concurrent, maintainable services engineered for speed and operational clarity.",
+    copy: "Concurrent services, clear APIs and maintainable backend components engineered for production.",
     tags: ["Golang", "APIs", "Microservices"],
   },
   {
     icon: Network,
     number: "03",
     title: "Distributed Systems",
-    copy: "Architecting resilient workflows, event-driven platforms and observable infrastructure.",
-    tags: ["Events", "Concurrency", "Cloud"],
+    copy: "Message-driven workflows, bounded concurrency and resilient behavior across distributed boundaries.",
+    tags: ["Messaging", "Concurrency", "Transactions"],
   },
   {
     icon: Blocks,
     number: "04",
     title: "Enterprise Integration",
-    copy: "Connecting complex systems through secure, scalable and well-governed interfaces.",
-    tags: ["APIs", "Messaging", "Architecture"],
-  },
-];
-
-const stackGroups = [
-  {
-    label: "Backend & Systems",
-    items: ["Golang", "Python", "Distributed systems", "APIs"],
+    copy: "Connecting applications and transaction flows through IBM MQ, Solace, APIs and database-backed processes.",
+    tags: ["IBM MQ", "Solace", "Oracle"],
   },
   {
-    label: "AI Engineering",
-    items: ["Claude", "LLM integration", "RAG", "Agent workflows"],
+    icon: Zap,
+    number: "05",
+    title: "Production Reliability & Engineering Automation",
+    copy: "Practical testing, delivery automation and operational patterns that keep systems predictable.",
+    tags: ["CI/CD", "Docker", "Observability"],
   },
   {
-    label: "Enterprise Integration",
-    items: ["IBM MQ", "Solace", "Oracle", "API architecture"],
-  },
-  {
-    label: "Data & Platforms",
-    items: ["Oracle", "PostgreSQL", "Kafka", "Docker"],
-  },
-  {
-    label: "Frontend & Delivery",
-    items: ["TypeScript", "React", "Next.js", "Developer automation"],
+    icon: Code2,
+    number: "06",
+    title: "Full Stack Development & Developer Tooling",
+    copy: "Responsive engineering interfaces and focused developer tools for investigation, review and knowledge workflows.",
+    tags: ["React", "Next.js", "TypeScript"],
   },
 ];
 
@@ -77,7 +72,7 @@ export default function Home() {
     <div className="site-shell">
       <Header />
 
-      <main>
+      <main id="main-content">
         <section id="home" className="hero-section">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-glow" aria-hidden="true" />
@@ -85,86 +80,67 @@ export default function Home() {
             <div className="hero-copy">
               <div className="availability-pill">
                 <span className="status-dot" />
-                AI Engineering · Go Systems · Enterprise
+                AI Engineer · Go Backend Engineer · Solution Architect
               </div>
               <h1>
-                Engineering
-                <br />
-                <span>Intelligence.</span>
-                <br />
-                Building Impact.
+                I build <span>AI-powered</span> products that work in production.
               </h1>
               <p className="hero-intro">
-                I build intelligent, scalable software at the intersection of
-                artificial intelligence and enterprise engineering.
+                Go backend systems, grounded AI and enterprise integration designed for scale,
+                traceability and operational reality.
               </p>
+              <div className="hero-tech-row" aria-label="Core technologies">
+                <span>Go</span>
+                <span>LLMs &amp; RAG</span>
+                <span>Distributed Systems</span>
+                <span>Enterprise Integration</span>
+              </div>
               <div className="hero-actions">
                 <a href="#projects" className="primary-button">
-                  Explore my work <ArrowUpRight size={17} />
+                  Explore Projects <ArrowUpRight size={17} />
                 </a>
                 <a href="#contact" className="secondary-button">
-                  Start a conversation
+                  Contact Me
                 </a>
               </div>
             </div>
 
             <div className="hero-visual" aria-label="Engineering systems overview">
-              <div className="orbit orbit-one" />
-              <div className="orbit orbit-two" />
-              <div className="core-node">
-                <Brain size={38} strokeWidth={1.4} />
-              </div>
-              <div className="system-node node-ai">
-                <Brain size={16} />
-                <span>AI</span>
-              </div>
-              <div className="system-node node-go">
-                <Terminal size={16} />
-                <span>GO</span>
-              </div>
-              <div className="system-node node-data">
-                <Database size={16} />
-                <span>DATA</span>
-              </div>
-              <div className="system-node node-api">
-                <Network size={16} />
-                <span>API</span>
-              </div>
-              <div className="visual-readout readout-one">
-                <span>SYS.STATUS</span>
-                <strong>OPERATIONAL</strong>
-              </div>
-              <div className="visual-readout readout-two">
-                <span>MODE</span>
-                <strong>BUILD</strong>
-              </div>
+              <GoEngineeringIllustration />
             </div>
+          </div>
+          <div className="container-shell key-strengths-bar" aria-label="Key strengths">
+            <strong>Key Strengths</strong>
+            <span><Code2 size={22} /><b>Go &amp; Modern Engineering</b></span>
+            <span><Brain size={22} /><b>Generative AI &amp; AI Agents</b></span>
+            <span><Blocks size={22} /><b>Enterprise Integration</b></span>
+            <span><ShieldCheck size={22} /><b>Reliable &amp; Scalable Systems</b></span>
           </div>
         </section>
 
         <section id="about" className="section-block about-section">
           <div className="container-shell">
-            <SectionHeading eyebrow="01 / About" title="Engineering from systems to intelligence." />
+            <SectionHeading eyebrow="01 / About" title="Systems first. Intelligence applied with purpose." />
             <div className="about-layout">
               <p className="about-lead">
-                I work across backend engineering and enterprise architecture, with a focus on
-                building software that is dependable in production and useful to the people who operate it.
+                I combine <strong>AI engineering</strong> with <strong>production-grade Go</strong>
+                so intelligent features sit on systems that remain observable, resilient and maintainable.
               </p>
               <div className="journey-grid">
                 <article>
                   <span>01</span>
-                  <h3>Build the foundation</h3>
-                  <p>Develop maintainable Go services, clear APIs and distributed workflows with reliability in mind.</p>
+                  <h3>Design the system</h3>
+                  <p>Start with clear boundaries, transaction behavior and maintainable backend contracts.</p>
                 </article>
                 <article>
                   <span>02</span>
-                  <h3>Connect the enterprise</h3>
-                  <p>Bridge applications and data through messaging, integration patterns and observable architecture.</p>
+                  <h3>Engineer the integration</h3>
+                  <p>Connect messaging, APIs and enterprise systems with concurrency and failure handling.</p>
                 </article>
                 <article>
                   <span>03</span>
-                  <h3>Add responsible intelligence</h3>
-                  <p>Apply LLMs, retrieval and AI-assisted workflows where they improve real engineering outcomes.</p>
+                  <h3>Add grounded intelligence</h3>
+                  <p>Use retrieval and LLM workflows where evidence, traceability and operator control matter.</p>
                 </article>
               </div>
             </div>
@@ -173,7 +149,7 @@ export default function Home() {
 
         <section id="expertise" className="section-block section-bordered">
           <div className="container-shell">
-            <SectionHeading eyebrow="02 / Expertise" title="Built for intelligence. Designed for scale." />
+            <SectionHeading eyebrow="02 / Capabilities" title="Practical capability across AI and backend engineering." />
             <div className="expertise-grid">
               {expertise.map((item) => (
                 <article className="expertise-card" key={item.title}>
@@ -186,6 +162,15 @@ export default function Home() {
                   <div className="tag-row">
                     {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
                   </div>
+                  <details className="expertise-details">
+                    <summary>
+                      View capabilities <ChevronDown size={14} />
+                    </summary>
+                    <p>
+                      Focused on practical architecture, maintainability and measurable
+                      production outcomes across this engineering domain.
+                    </p>
+                  </details>
                 </article>
               ))}
             </div>
@@ -197,7 +182,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="03 / Selected work"
               title="Systems with purpose."
-              action={<a href="/projects">View all projects <ArrowUpRight size={15} /></a>}
+              action={<Link href="/projects">View all projects <ArrowUpRight size={15} /></Link>}
             />
             <div className="projects-grid">
               {conceptProjects.map((project, index) => (
@@ -242,22 +227,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="engineering" className="section-block section-bordered">
+        <section id="engineering-skills" className="section-block section-bordered">
           <div className="container-shell">
             <SectionHeading eyebrow="05 / Engineering" title="Technology choices grounded in reality." />
             <div className="engineering-layout">
               <div className="stack-panel">
                 <div className="panel-label">Technical skills</div>
-                <div className="skill-categories">
-                  {stackGroups.map((group) => (
-                    <section className="skill-category" key={group.label}>
-                      <h3>{group.label}</h3>
-                      <div className="skill-list">
-                        {group.items.map((item) => <span key={item}>{item}</span>)}
-                      </div>
-                    </section>
-                  ))}
-                </div>
+                <EngineeringSkillsDashboard />
               </div>
               <div className="architecture-panel">
                 <div className="panel-label">Architecture principles</div>
@@ -273,19 +249,17 @@ export default function Home() {
 
         <section id="insights" className="section-block">
           <div className="container-shell">
-            <SectionHeading eyebrow="06 / Insights" title="Notes from the engineering frontier." />
+            <SectionHeading eyebrow="06 / Engineering principles" title="What guides the implementation." />
             <div className="insights-grid">
               {[
-                ["Architecture", "Building agent workflows that stay observable"],
-                ["Go", "Practical concurrency patterns for backend services"],
-                ["AI Systems", "From retrieval demos to dependable knowledge products"],
+                ["Architecture", "Separate boundaries, then make system behavior observable"],
+                ["Go", "Control concurrency and failure instead of assuming happy paths"],
+                ["AI Systems", "Ground every answer and expose evidence behind every result"],
               ].map(([category, title], index) => (
                 <article className="insight-card" key={title}>
                   <div><span>{category}</span><time>0{index + 1}</time></div>
                   <h3>{title}</h3>
-                  <a href="#contact" aria-label={`Read insight: ${title}`}>
-                    Read note <ChevronRight size={16} />
-                  </a>
+                  <span className="insight-card-topic">Engineering principle</span>
                 </article>
               ))}
             </div>
@@ -296,7 +270,8 @@ export default function Home() {
           <div className="container-shell contact-layout">
             <div>
               <span className="contact-kicker">07 / Contact</span>
-              <h2>Let&apos;s build something<br />that matters.</h2>
+              <h2>Let&apos;s build.</h2>
+              <p>Start a conversation about your next system.</p>
             </div>
             <div className="contact-links">
               {siteConfig.contactEmail && (
@@ -313,13 +288,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>
-        <div className="container-shell footer-layout">
-          <a href="#home" className="footer-brand"><span>A</span> AI ENGINEERING</a>
-          <p>AI Engineer · Go Backend Engineer · Enterprise Solution Builder</p>
-          <p>© 2026 Portfolio</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

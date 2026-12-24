@@ -12,7 +12,7 @@ export function ProjectCard({ project, index = "01" }: { project: Project; index
   const Icon = icons[project.slug as keyof typeof icons] ?? Brain;
 
   return (
-    <article className="project-card">
+    <article className={`project-card ${index === "01" ? "project-featured" : ""}`}>
       <div className="project-visual">
         <div className="project-grid" />
         <span className="project-index">{index}</span>
@@ -20,9 +20,8 @@ export function ProjectCard({ project, index = "01" }: { project: Project; index
       </div>
       <div className="project-content">
         <div className="project-meta">
-          <span className="project-status status-concept">
-            {project.status}
-          </span>
+          <span className="project-category">{project.category}</span>
+          <span className="project-status status-concept">{project.status}</span>
           <div className="project-tags">
             {project.technologies.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
