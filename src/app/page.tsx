@@ -197,7 +197,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="03 / Selected work"
               title="Systems with purpose."
-              action={<a href="#contact">Discuss a project <ArrowUpRight size={15} /></a>}
+              action={<a href="/projects">View all projects <ArrowUpRight size={15} /></a>}
             />
             <div className="projects-grid">
               {conceptProjects.map((project, index) => (
