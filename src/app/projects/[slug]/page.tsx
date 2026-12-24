@@ -4,11 +4,15 @@ import { Brain, Code2, Database, Network } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
+import { ArchitectureDiagram } from "@/components/architecture-diagram";
+import { LogIntelligenceDemo } from "@/components/log-intelligence-demo";
 import { projects } from "@/lib/projects";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export const instant = false;
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -142,19 +146,31 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <section className="project-deep-section">
                 <span className="project-detail-label">07 / High-level architecture</span>
                 <h2>Illustrative concept architecture</h2>
-                <div className="project-architecture" aria-label="Illustrative AI enterprise integration platform architecture">
-                  {project.detail.architecture.map((component, index) => (
-                    <div className="project-architecture-node" key={component.name}>
-                      <span>0{index + 1}</span>
-                      <b>{component.name}</b>
-                      <p>{component.role}</p>
-                    </div>
-                  ))}
-                </div>
+                {project.slug === "ai-enterprise-integration-intelligence-platform" ? (
+                  <ArchitectureDiagram />
+                ) : (
+                  <div className="project-architecture" aria-label="Illustrative project architecture">
+                    {project.detail.architecture.map((component, index) => (
+                      <div className="project-architecture-node" key={component.name}>
+                        <span>0{index + 1}</span>
+                        <b>{component.name}</b>
+                        <p>{component.role}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </section>
 
+              {project.slug === "ai-enterprise-integration-intelligence-platform" && (
+                <section className="project-deep-section">
+                  <span className="project-detail-label">08 / Interactive log intelligence demo</span>
+                  <h2>Investigate a sample enterprise integration incident</h2>
+                  <LogIntelligenceDemo />
+                </section>
+              )}
+
               <section className="project-deep-section">
-                <span className="project-detail-label">08 / Technology stack</span>
+                <span className="project-detail-label">09 / Technology stack</span>
                 <h2>Purpose-led technology choices</h2>
                 <div className="project-stack-grid">
                   {project.detail.technologyStack.map((technology) => (
@@ -167,7 +183,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </section>
 
               <section className="project-deep-section">
-                <span className="project-detail-label">09 / Engineering considerations</span>
+                <span className="project-detail-label">10 / Engineering considerations</span>
                 <h2>Designing for trust, resilience and control</h2>
                 <div className="project-consideration-grid">
                   {project.detail.engineeringConsiderations.map((consideration) => (
@@ -177,7 +193,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </section>
 
               <section className="project-deep-section">
-                <span className="project-detail-label">10 / Development roadmap</span>
+                <span className="project-detail-label">11 / Development roadmap</span>
                 <h2>A phased concept roadmap</h2>
                 <div className="project-roadmap">
                   {project.detail.roadmap.map((item, index) => (
