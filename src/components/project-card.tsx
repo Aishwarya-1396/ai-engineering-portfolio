@@ -24,7 +24,7 @@ export function ProjectCard({ project, index = "01" }: { project: Project; index
             {project.status}
           </span>
           <div className="project-tags">
-            {project.technologies.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
+            {project.technologies.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
         </div>
         <h3>{project.title}</h3>

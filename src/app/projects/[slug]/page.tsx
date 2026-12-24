@@ -104,6 +104,93 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </ul>
             </article>
           </div>
+          {project.detail && (
+            <div className="container-shell project-deep-dive">
+              <section className="project-deep-section">
+                <span className="project-detail-label">04 / Problem statement</span>
+                <h2>Investigating failures across distributed integration systems</h2>
+                <div className="project-prose-grid">
+                  {project.detail.problemStatement.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+
+              <section className="project-deep-section">
+                <span className="project-detail-label">05 / Proposed solution</span>
+                <h2>AI assistance grounded in integration evidence</h2>
+                <div className="project-prose-grid">
+                  {project.detail.proposedSolution.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+
+              <section className="project-deep-section">
+                <span className="project-detail-label">06 / Key capabilities</span>
+                <h2>Focused support for incident investigation</h2>
+                <div className="project-capability-grid">
+                  {project.detail.keyCapabilities.map((capability, index) => (
+                    <article key={capability}>
+                      <span>0{index + 1}</span>
+                      <h3>{capability}</h3>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section className="project-deep-section">
+                <span className="project-detail-label">07 / High-level architecture</span>
+                <h2>Illustrative concept architecture</h2>
+                <div className="project-architecture" aria-label="Illustrative AI enterprise integration platform architecture">
+                  {project.detail.architecture.map((component, index) => (
+                    <div className="project-architecture-node" key={component.name}>
+                      <span>0{index + 1}</span>
+                      <b>{component.name}</b>
+                      <p>{component.role}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="project-deep-section">
+                <span className="project-detail-label">08 / Technology stack</span>
+                <h2>Purpose-led technology choices</h2>
+                <div className="project-stack-grid">
+                  {project.detail.technologyStack.map((technology) => (
+                    <article key={technology.name}>
+                      <h3>{technology.name}</h3>
+                      <p>{technology.role}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section className="project-deep-section">
+                <span className="project-detail-label">09 / Engineering considerations</span>
+                <h2>Designing for trust, resilience and control</h2>
+                <div className="project-consideration-grid">
+                  {project.detail.engineeringConsiderations.map((consideration) => (
+                    <p key={consideration}>{consideration}</p>
+                  ))}
+                </div>
+              </section>
+
+              <section className="project-deep-section">
+                <span className="project-detail-label">10 / Development roadmap</span>
+                <h2>A phased concept roadmap</h2>
+                <div className="project-roadmap">
+                  {project.detail.roadmap.map((item, index) => (
+                    <article key={item.phase}>
+                      <span>{item.phase}</span>
+                      <b>0{index + 1}</b>
+                      <h3>{item.title}</h3>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
           <div className="container-shell project-detail-cta">
             <p>Interested in the engineering approach?</p>
             <Link href="/#contact">
