@@ -27,7 +27,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
         ))}
       </div>
       <div className="projects-grid project-page-grid">
-        {filteredProjects.map((project, index) => (
+        {filteredProjects.map((project) => (
           <ProjectCard
             project={project}
             index={`0${projects.indexOf(project) + 1}`}
