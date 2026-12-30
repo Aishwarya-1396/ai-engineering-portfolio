@@ -16,7 +16,7 @@ export type Project = {
   description: string;
   category: ProjectCategory;
   technologies: string[];
-  status: "Concept";
+  status: "Concept" | "Professional Work";
   engineeringFocus: string;
   overview: string;
   challenges: string[];
@@ -25,6 +25,80 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "gofast-ai-assisted-webmethods-to-go-modernization",
+    title: "GoFAST — AI-assisted webMethods-to-Go Modernization Accelerator",
+    description: "A reusable AI-powered modernization accelerator that converts webMethods integration knowledge into Go-focused implementation guidance, documentation and engineering workflows.",
+    category: "Developer Tools",
+    technologies: ["Go", "Generative AI", "AI Agents", "webMethods", "Reverse Engineering"],
+    status: "Professional Work",
+    engineeringFocus: "AI-assisted legacy integration modernization",
+    overview:
+      "GoFAST was a reusable modernization accelerator created to reduce the effort required to move webMethods integration knowledge into Go-based implementation workflows.",
+    challenges: [
+      "Understanding legacy webMethods integration behavior before implementation",
+      "Converting heterogeneous integration artifacts into usable engineering context",
+      "Reducing dependency on licensed webMethods technology during modernization",
+      "Keeping AI-assisted output grounded in reviewed source evidence",
+    ],
+    outcomes: [
+      "Reduced average development effort from 6 months to 2 months",
+      "Created reusable AI agent skills for reverse engineering and transformation",
+      "Generated business and technical documentation from integration assets",
+      "Supported Go modernization and automated testing workflows",
+      "Reduced dependency on licensed webMethods technology",
+    ],
+    detail: {
+      problemStatement: [
+        "Legacy webMethods integrations contain business behavior, mappings, adapters and error handling that can be difficult to understand from source artifacts alone.",
+        "Manual reverse engineering and reimplementation can require significant specialist knowledge and several months of development effort.",
+        "Modernization teams need a repeatable way to extract integration intent, create documentation and guide implementation without treating AI output as unquestioned truth.",
+      ],
+      proposedSolution: [
+        "GoFAST combined reusable AI agent skills, reverse engineering and structured engineering workflows to help teams understand webMethods integrations and produce Go-focused implementation guidance.",
+        "The accelerator generated business and technical documentation from integration assets, then supported transformation, testing and modernization activities.",
+        "AI-assisted output was designed to remain grounded in source evidence and reviewed by engineers before use.",
+      ],
+      keyCapabilities: [
+        "webMethods reverse engineering",
+        "Business and technical documentation generation",
+        "AI-assisted request and response transformation",
+        "Go modernization guidance",
+        "Unit and performance testing assistance",
+        "Reusable AI agent skills",
+      ],
+      architecture: [
+        { name: "Integration assets", role: "Source webMethods packages, mappings, services and configuration" },
+        { name: "Reverse engineering", role: "Extract integration behavior and engineering context" },
+        { name: "AI agent skills", role: "Apply reusable prompts and workflows for analysis and transformation" },
+        { name: "Documentation", role: "Generate business and technical views of integration behavior" },
+        { name: "Go implementation guidance", role: "Translate reviewed context into Go modernization workflows" },
+        { name: "Testing support", role: "Assist unit, transformation and performance testing" },
+      ],
+      technologyStack: [
+        { name: "Go", role: "Target implementation language for modernization workflows" },
+        { name: "Generative AI", role: "Analysis, documentation and transformation assistance" },
+        { name: "AI agents", role: "Reusable skills for reverse engineering and engineering tasks" },
+        { name: "webMethods", role: "Legacy integration platform and source behavior" },
+        { name: "Automated testing", role: "Unit and performance validation support" },
+      ],
+      engineeringConsiderations: [
+        "AI-generated output must be reviewed against source integration behavior.",
+        "Reusable skills should be explicit, testable and easy to improve.",
+        "Documentation should distinguish observed behavior from inferred recommendations.",
+        "Modernization should preserve transaction behavior, mappings and failure handling.",
+        "Sensitive integration artifacts should be handled with appropriate access controls.",
+        "The accelerator should reduce effort without removing engineer accountability.",
+      ],
+      roadmap: [
+        { phase: "Phase 1", title: "Reverse engineering integration assets" },
+        { phase: "Phase 2", title: "Generating business and technical documentation" },
+        { phase: "Phase 3", title: "Applying reusable AI agent skills" },
+        { phase: "Phase 4", title: "Guiding Go implementation and transformation" },
+        { phase: "Phase 5", title: "Supporting automated testing and validation" },
+      ],
+    },
+  },
   {
     slug: "ai-enterprise-integration-intelligence-platform",
     title: "AI Enterprise Integration Intelligence Platform",
