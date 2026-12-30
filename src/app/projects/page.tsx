@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { ProjectFilter } from "@/components/project-filter";
-import { projects } from "@/lib/projects";
+import { projectCategories, projects } from "@/lib/projects";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "Professional Work & Concepts",
   description:
-    "Concept projects in AI engineering, Go systems, knowledge platforms and enterprise integration.",
+    "Professional work and concept projects in AI engineering, Go systems, knowledge platforms and enterprise integration.",
   keywords: [
     "AI engineering projects",
     "Go backend projects",
@@ -40,32 +40,71 @@ export default function ProjectsPage() {
     <div className="site-shell">
       <Header />
       <main id="main-content">
-        <section className="projects-hero">
-          <div className="project-page-grid-bg" aria-hidden="true" />
-          <div className="container-shell project-page-hero-layout">
-            <Link href="/" className="project-back-link">
-              <ArrowLeft size={15} /> Back to portfolio
-            </Link>
-            <div>
-              <span className="project-page-kicker">03 / Project archive</span>
-              <h1>Engineering concepts<br />built for real problems.</h1>
+        <section className="projects-hero gofast-hero">
+          <div className="gofast-grid" aria-hidden="true" />
+          <div className="gofast-hero-glow" aria-hidden="true" />
+          <div className="container-shell gofast-hero-layout">
+            <div className="gofast-hero-copy">
+              <Link href="/" className="gofast-back">
+                <ArrowLeft size={15} /> Back to portfolio
+              </Link>
+              <div className="gofast-status">
+                <span><i /> Project archive</span>
+                <b>Professional work + concepts</b>
+              </div>
+              <h1>
+                Engineering work <span>for real problems.</span>
+              </h1>
+              <p>
+                Professional work and evolving concept projects focused on
+                enterprise integration, AI-assisted modernization and reliable architecture.
+              </p>
+              <div className="gofast-actions">
+                <a href="#project-archive" className="gofast-primary">
+                  Explore projects <ArrowRight size={16} />
+                </a>
+                <Link href="/#contact" className="gofast-secondary">
+                  Start a conversation <ArrowRight size={16} />
+                </Link>
+              </div>
             </div>
-            <p>
-              An evolving collection of AI and Go systems concepts focused on
-              enterprise integration, developer experience and reliable
-              architecture.
-            </p>
+            <div className="gofast-hero-console" aria-label="Project archive proof">
+              <div className="gofast-console-top">
+                <span>PROJECT / ARCHIVE</span>
+                <b><i /> ACTIVE</b>
+              </div>
+              <div className="gofast-proof">
+                <div>
+                  <strong>{projects.filter((project) => project.status === "Professional Work").length}</strong>
+                  <span>professional work</span>
+                </div>
+                <div>
+                  <strong>{projects.filter((project) => project.status === "Concept").length}</strong>
+                  <span>concept projects</span>
+                </div>
+                <div>
+                  <strong>{projectCategories.length - 1}</strong>
+                  <span>engineering categories</span>
+                </div>
+              </div>
+              <div className="gofast-console-flow" aria-hidden="true">
+                <span>PROBLEM</span><i /><b>ENGINEER</b><i /><span>OUTCOME</span>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="section-block section-bordered project-page-section">
+        <section id="project-archive" className="section-block section-bordered project-page-section">
           <div className="container-shell">
             <div className="project-page-heading">
               <div>
-                <span>Selected concepts</span>
-                <h2>Project showcase</h2>
+                <span>Professional work & concepts</span>
+                <h2>Project archive</h2>
               </div>
-              <p>{projects.length} concepts / Concept status</p>
+              <p>
+                {projects.filter((project) => project.status === "Professional Work").length} professional work /
+                {" "}{projects.filter((project) => project.status === "Concept").length} concepts
+              </p>
             </div>
             <ProjectFilter projects={projects} />
           </div>

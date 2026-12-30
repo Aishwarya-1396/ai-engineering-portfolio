@@ -8,6 +8,8 @@ import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { LogIntelligenceDemo } from "@/components/log-intelligence-demo";
 import { projects } from "@/lib/projects";
 import { Footer } from "@/components/footer";
+import { GoFastCaseStudy } from "@/components/gofast-case-study";
+import { GenericProjectCaseStudy } from "@/components/generic-project-case-study";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -55,22 +57,26 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-
-  if (!project) {
-    notFound();
-  }
+  const project = projects.find((item) => item.slug === slug) ?? notFound();
 
   const icons = {
+    "gofast-ai-assisted-webmethods-to-go-modernization": Code2,
     "ai-enterprise-integration-intelligence-platform": Brain,
     "ai-go-code-review-assistant": Code2,
     "ai-documentation-knowledge-assistant": Database,
     "go-enterprise-messaging-framework": Network,
   };
   const Icon = icons[project.slug as keyof typeof icons] ?? Brain;
+  const statusClass = project.status === "Concept" ? "status-concept" : "status-professional";
   const projectIndex = projects.findIndex((item) => item.slug === project.slug);
   const previousProject = projects[(projectIndex - 1 + projects.length) % projects.length];
   const nextProject = projects[(projectIndex + 1) % projects.length];
+
+  if (project.slug === "gofast-ai-assisted-webmethods-to-go-modernization") {
+    return <GoFastCaseStudy project={project} />;
+  }
+
+  return <GenericProjectCaseStudy project={project} />;
 
   return (
     <div className="site-shell">
@@ -84,7 +90,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <ArrowLeft size={15} /> All projects
               </Link>
               <div className="project-detail-meta">
-                <span className="project-status status-concept">{project.status}</span>
+                <span className={`project-status ${statusClass}`}>{project.status}</span>
                 <span>{project.category}</span>
               </div>
               <h1>{project.title}</h1>
@@ -97,6 +103,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
             <div className="project-detail-visual" aria-hidden="true">
               <div className="project-grid" />
+              <span className="project-detail-orbit project-detail-orbit-one" />
+              <span className="project-detail-orbit project-detail-orbit-two" />
+              <span className="project-detail-signal project-detail-signal-one" />
+              <span className="project-detail-signal project-detail-signal-two" />
               <div className="project-icon"><Icon size={42} strokeWidth={1.2} /></div>
             </div>
           </div>
@@ -112,7 +122,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <aside className="project-detail-sidebar">
               <span className="project-detail-label">Project status</span>
               <strong>{project.status}</strong>
-              <p>This is a concept project and has not been represented as completed or deployed.</p>
+              <p>
+                {project.status === "Concept"
+                  ? "This is a concept project and has not been represented as completed or deployed."
+                  : "This is professional work from my resume. Confidential client details are omitted."}
+              </p>
             </aside>
           </div>
         </section>
@@ -136,9 +150,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <div className="container-shell project-deep-dive">
               <section className="project-deep-section">
                 <span className="project-detail-label">04 / Problem statement</span>
-                <h2>Investigating failures across distributed integration systems</h2>
+                <h2>
+                  {project.slug === "ai-enterprise-integration-intelligence-platform"
+                    ? "Investigating failures across distributed integration systems"
+                    : "Modernizing legacy integration at scale"}
+                </h2>
                 <div className="project-prose-grid">
-                  {project.detail.problemStatement.map((paragraph) => (
+                  {project.detail!.problemStatement.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
@@ -146,9 +164,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <section className="project-deep-section">
                 <span className="project-detail-label">05 / Proposed solution</span>
-                <h2>AI assistance grounded in integration evidence</h2>
+                <h2>
+                  {project.slug === "ai-enterprise-integration-intelligence-platform"
+                    ? "AI assistance grounded in integration evidence"
+                    : "An AI-assisted Go modernization workflow"}
+                </h2>
                 <div className="project-prose-grid">
-                  {project.detail.proposedSolution.map((paragraph) => (
+                  {project.detail!.proposedSolution.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
@@ -156,9 +178,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <section className="project-deep-section">
                 <span className="project-detail-label">06 / Key capabilities</span>
-                <h2>Focused support for incident investigation</h2>
+                <h2>
+                  {project.slug === "ai-enterprise-integration-intelligence-platform"
+                    ? "Focused support for incident investigation"
+                    : "A reusable modernization workflow"}
+                </h2>
                 <div className="project-capability-grid">
-                  {project.detail.keyCapabilities.map((capability, index) => (
+                  {project.detail!.keyCapabilities.map((capability, index) => (
                     <article key={capability}>
                       <span>0{index + 1}</span>
                       <h3>{capability}</h3>
@@ -169,12 +195,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <section id="architecture" className="project-deep-section">
                 <span className="project-detail-label">07 / High-level architecture</span>
-                <h2>Illustrative concept architecture</h2>
+                <h2>
+                  {project.slug === "ai-enterprise-integration-intelligence-platform"
+                    ? "Illustrative concept architecture"
+                    : "Professional work architecture"}
+                </h2>
                 {project.slug === "ai-enterprise-integration-intelligence-platform" ? (
                   <ArchitectureDiagram />
                 ) : (
                   <div className="project-architecture" aria-label="Illustrative project architecture">
-                    {project.detail.architecture.map((component, index) => (
+                    {project.detail!.architecture.map((component, index) => (
                       <div className="project-architecture-node" key={component.name}>
                         <span>0{index + 1}</span>
                         <b>{component.name}</b>
@@ -197,7 +227,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <span className="project-detail-label">09 / Technology stack</span>
                 <h2>Purpose-led technology choices</h2>
                 <div className="project-stack-grid">
-                  {project.detail.technologyStack.map((technology) => (
+                  {project.detail!.technologyStack.map((technology) => (
                     <article key={technology.name}>
                       <h3>{technology.name}</h3>
                       <p>{technology.role}</p>
@@ -208,9 +238,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <section className="project-deep-section">
                 <span className="project-detail-label">10 / Engineering considerations</span>
-                <h2>Designing for trust, resilience and control</h2>
+                <h2>
+                  {project.slug === "ai-enterprise-integration-intelligence-platform"
+                    ? "Designing for trust, resilience and control"
+                    : "Engineering decisions and constraints"}
+                </h2>
                 <div className="project-consideration-grid">
-                  {project.detail.engineeringConsiderations.map((consideration) => (
+                  {project.detail!.engineeringConsiderations.map((consideration) => (
                     <p key={consideration}>{consideration}</p>
                   ))}
                 </div>
@@ -218,9 +252,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <section className="project-deep-section">
                 <span className="project-detail-label">11 / Development roadmap</span>
-                <h2>A phased concept roadmap</h2>
+                <h2>
+                  {project.slug === "ai-enterprise-integration-intelligence-platform"
+                    ? "A phased concept roadmap"
+                    : "Delivery phases"}
+                </h2>
                 <div className="project-roadmap">
-                  {project.detail.roadmap.map((item, index) => (
+                  {project.detail!.roadmap.map((item, index) => (
                     <article key={item.phase}>
                       <span>{item.phase}</span>
                       <b>0{index + 1}</b>

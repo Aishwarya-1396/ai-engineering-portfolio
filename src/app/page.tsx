@@ -18,7 +18,7 @@ import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
-import { projects as conceptProjects } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 import { Footer } from "@/components/footer";
 import { GoEngineeringIllustration } from "@/components/go-engineering-illustration";
 
@@ -80,14 +80,14 @@ export default function Home() {
             <div className="hero-copy">
               <div className="availability-pill">
                 <span className="status-dot" />
-                AI Engineer · Go Backend Engineer · Solution Architect
+                Senior Integration Professional · AI-assisted Modernization · Go
               </div>
               <h1>
-                I build <span>AI-powered</span> products that work in production.
+                I modernize <span>enterprise integrations</span> with Go and AI-assisted engineering.
               </h1>
               <p className="hero-intro">
-                Go backend systems, grounded AI and enterprise integration designed for scale,
-                traceability and operational reality.
+                9+ years of hands-on experience across IBM webMethods, APIs, banking integration
+                and complex production environments.
               </p>
               <div className="hero-tech-row" aria-label="Core technologies">
                 <span>Go</span>
@@ -96,8 +96,11 @@ export default function Home() {
                 <span>Enterprise Integration</span>
               </div>
               <div className="hero-actions">
-                <a href="#projects" className="primary-button">
-                  Explore Projects <ArrowUpRight size={17} />
+                <Link href="/projects/gofast-ai-assisted-webmethods-to-go-modernization" className="primary-button">
+                  Explore GoFAST <ArrowUpRight size={17} />
+                </Link>
+                <a href="/Aishwarya_N_Resume.pdf" download className="secondary-button">
+                  Download Resume <ArrowUpRight size={17} />
                 </a>
                 <a href="#contact" className="secondary-button">
                   Contact Me
@@ -110,11 +113,23 @@ export default function Home() {
             </div>
           </div>
           <div className="container-shell key-strengths-bar" aria-label="Key strengths">
-            <strong>Key Strengths</strong>
-            <span><Code2 size={22} /><b>Go &amp; Modern Engineering</b></span>
-            <span><Brain size={22} /><b>Generative AI &amp; AI Agents</b></span>
-            <span><Blocks size={22} /><b>Enterprise Integration</b></span>
-            <span><ShieldCheck size={22} /><b>Reliable &amp; Scalable Systems</b></span>
+            <strong><span>KEY</span> Strengths</strong>
+            <div className="key-strength-item">
+              <Code2 size={22} strokeWidth={1.8} />
+              <b>Go &amp; Modern Engineering</b>
+            </div>
+            <div className="key-strength-item">
+              <Brain size={22} strokeWidth={1.8} />
+              <b>Generative AI &amp; AI Agents</b>
+            </div>
+            <div className="key-strength-item">
+              <Blocks size={22} strokeWidth={1.8} />
+              <b>Enterprise Integration</b>
+            </div>
+            <div className="key-strength-item">
+              <ShieldCheck size={22} strokeWidth={1.8} />
+              <b>Reliable &amp; Scalable Systems</b>
+            </div>
           </div>
         </section>
 
@@ -122,23 +137,30 @@ export default function Home() {
           <div className="container-shell">
             <SectionHeading eyebrow="01 / About" title="Systems first. Intelligence applied with purpose." />
             <div className="about-layout">
-              <p className="about-lead">
-                I combine <strong>AI engineering</strong> with <strong>production-grade Go</strong>
-                so intelligent features sit on systems that remain observable, resilient and maintainable.
-              </p>
+              <div className="about-lead-card">
+                <span className="about-lead-label">Engineering philosophy</span>
+                <p className="about-lead">
+                  I combine <strong>enterprise integration expertise</strong> with <strong>Go and Generative AI</strong>
+                  to modernize legacy systems, improve development efficiency and create maintainable workflows.
+                </p>
+                <div className="about-status-row">
+                  <span><i /> Target role · Solution Architect</span>
+                  <span><i /> Production focus</span>
+                </div>
+              </div>
               <div className="journey-grid">
-                <article>
-                  <span>01</span>
+                <article className="journey-card">
+                  <div className="journey-card-top"><span>01</span><small>System</small></div>
                   <h3>Design the system</h3>
                   <p>Start with clear boundaries, transaction behavior and maintainable backend contracts.</p>
                 </article>
-                <article>
-                  <span>02</span>
+                <article className="journey-card">
+                  <div className="journey-card-top"><span>02</span><small>Integration</small></div>
                   <h3>Engineer the integration</h3>
                   <p>Connect messaging, APIs and enterprise systems with concurrency and failure handling.</p>
                 </article>
-                <article>
-                  <span>03</span>
+                <article className="journey-card">
+                  <div className="journey-card-top"><span>03</span><small>Intelligence</small></div>
                   <h3>Add grounded intelligence</h3>
                   <p>Use retrieval and LLM workflows where evidence, traceability and operator control matter.</p>
                 </article>
@@ -154,8 +176,10 @@ export default function Home() {
               {expertise.map((item) => (
                 <article className="expertise-card" key={item.title}>
                   <div className="card-topline">
-                    <item.icon size={22} strokeWidth={1.6} />
-                    <span>{item.number}</span>
+                    <div className="capability-icon">
+                      <item.icon size={21} strokeWidth={1.8} />
+                    </div>
+                    <span className="capability-number">{item.number}</span>
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
@@ -185,11 +209,12 @@ export default function Home() {
               action={<Link href="/projects">View all projects <ArrowUpRight size={15} /></Link>}
             />
             <div className="projects-grid">
-              {conceptProjects.map((project, index) => (
+              {projects.map((project, index) => (
                 <ProjectCard
                   project={project}
                   index={`0${index + 1}`}
                   key={project.title}
+                  className="home-project-card"
                 />
               ))}
             </div>
@@ -204,6 +229,7 @@ export default function Home() {
                 <div className="console-header">
                   <span><i /><i /><i /></span>
                   <p>AI_WORKFLOW / 01</p>
+                  <b className="console-status">LIVE WORKFLOW</b>
                 </div>
                 <div className="console-body">
                   <div className="console-row"><span>01</span><b>Context</b><p>Retrieve grounded enterprise knowledge</p></div>
@@ -213,14 +239,15 @@ export default function Home() {
                 </div>
               </div>
               <div className="lab-copy">
+                <span className="lab-kicker">Applied AI systems</span>
                 <p className="large-copy">
                   I explore how AI can become a dependable part of real software systems:
                   grounded, observable and designed around human workflows.
                 </p>
                 <div className="lab-points">
-                  <div><Search size={18} /><span>Retrieval & knowledge systems</span></div>
-                  <div><Cpu size={18} /><span>LLM orchestration & agents</span></div>
-                  <div><Zap size={18} /><span>AI-assisted developer workflows</span></div>
+                  <div><span className="lab-point-icon"><Search size={18} /></span><span>Retrieval & knowledge systems</span></div>
+                  <div><span className="lab-point-icon"><Cpu size={18} /></span><span>LLM orchestration & agents</span></div>
+                  <div><span className="lab-point-icon"><Zap size={18} /></span><span>AI-assisted developer workflows</span></div>
                 </div>
               </div>
             </div>
@@ -232,11 +259,11 @@ export default function Home() {
             <SectionHeading eyebrow="05 / Engineering" title="Technology choices grounded in reality." />
             <div className="engineering-layout">
               <div className="stack-panel">
-                <div className="panel-label">Technical skills</div>
+                <div className="panel-label"><span>01</span> Technical skills</div>
                 <EngineeringSkillsDashboard />
               </div>
               <div className="architecture-panel">
-                <div className="panel-label">Architecture principles</div>
+                <div className="panel-label"><span>02</span> Architecture principles</div>
                 <ol>
                   <li><span>01</span><div><b>Explicit boundaries</b><p>Clear contracts between teams, services and domains.</p></div></li>
                   <li><span>02</span><div><b>Operational visibility</b><p>Metrics, traces and logs designed from the start.</p></div></li>
@@ -256,7 +283,7 @@ export default function Home() {
                 ["Go", "Control concurrency and failure instead of assuming happy paths"],
                 ["AI Systems", "Ground every answer and expose evidence behind every result"],
               ].map(([category, title], index) => (
-                <article className="insight-card" key={title}>
+                <article className={`insight-card insight-card-${index + 1}`} key={title}>
                   <div><span>{category}</span><time>0{index + 1}</time></div>
                   <h3>{title}</h3>
                   <span className="insight-card-topic">Engineering principle</span>

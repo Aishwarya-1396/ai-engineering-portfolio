@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Sora } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 
@@ -15,18 +15,24 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const sora = Sora({
+  variable: "--font-project-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Aishwarya | AI Engineer, Go Backend Engineer & Solution Architect",
+    default: "Aishwarya | Senior Integration Professional | Go & AI Modernization",
     template: "%s | Aishwarya",
   },
   description:
-    "Portfolio of Aishwarya, an AI Engineer, Go Backend Engineer and Solution Architect building intelligent, production-oriented software and enterprise systems.",
+    "Portfolio of Aishwarya, a Senior Integration Professional with 9+ years of enterprise integration experience applying Go and Generative AI to legacy modernization.",
   keywords: [
-    "AI Engineer",
-    "Go Backend Engineer",
-    "Solution Architect",
+    "Senior Integration Professional",
+    "AI-assisted Modernization",
+    "Go Engineering",
     "Enterprise Architecture",
     "Distributed Systems",
     "IBM MQ",
@@ -42,9 +48,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Aishwarya | AI Engineering, Go Systems & Architecture",
+    title: "Aishwarya | Enterprise Integration, Go & AI Modernization",
     description:
-      "AI engineering, Go backend systems, distributed architecture and enterprise integration.",
+      "Enterprise integration, Go modernization, AI-assisted engineering and banking systems.",
     type: "website",
     url: "/",
     siteName: "Aishwarya Engineering Portfolio",
@@ -52,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aishwarya | AI Engineer, Go Backend Engineer & Solution Architect",
+    title: "Aishwarya | Senior Integration Professional | Go & AI Modernization",
     description:
-      "Building intelligent, reliable and production-oriented software for enterprise systems.",
+      "Modernizing enterprise integrations with Go and AI-assisted engineering.",
   },
   robots: {
     index: true,
@@ -73,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a className="skip-link" href="#main-content">Skip to main content</a>
